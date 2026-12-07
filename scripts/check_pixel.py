@@ -23,7 +23,7 @@ try:
         page.goto(url, wait_until='networkidle')
         page.locator('.offer-close').click()
         queue = lambda: page.evaluate('fbq.queue.map(args => Array.from(args))')
-        assert queue() == [['init', '2114568142517377'], ['track', 'PageView']]
+        assert queue() == [['init', '1465488915737351'], ['track', 'PageView']]
         page.evaluate("document.querySelector('.header-cta').addEventListener('click', e => e.preventDefault())")
         page.locator('.header-cta').click()
         assert queue()[-1] == ['track', 'Contact', {'contact_method': 'WhatsApp', 'source': 'link'}]
